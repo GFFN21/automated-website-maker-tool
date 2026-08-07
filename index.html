@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Builder Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Form Sidebar -->
+        <aside class="sidebar-form">
+            <header>
+                <h1>Website Builder</h1>
+                <p>Configure your ideas to preview your new site.</p>
+            </header>
+
+            <form id="builder-form">
+                <!-- Basic Info Section -->
+                <section class="form-section">
+                    <h2>1. Basic Information</h2>
+                    
+                    <div class="input-group">
+                        <label for="domainName">Desired Domain Name</label>
+                        <input type="text" id="domainName" name="domainName" placeholder="e.g. mybusiness.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="businessName">Business Name</label>
+                        <input type="text" id="businessName" name="businessName" placeholder="e.g. Acme Corp">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="businessType">Category / Type</label>
+                        <select id="businessType" name="businessType">
+                            <option value="Services">Services</option>
+                            <option value="Merchandising">Merchandising</option>
+                            <option value="Manufacturing">Manufacturing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="businessDesc">Short Description</label>
+                        <textarea id="businessDesc" name="businessDesc" rows="3" placeholder="Tell us a bit about what you do..."></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="desiredEmail">Desired Email Name</label>
+                        <input type="text" id="desiredEmail" name="desiredEmail" placeholder="e.g. contact@mybusiness.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="actualEmail">Actual Email (for contact)</label>
+                        <input type="email" id="actualEmail" name="actualEmail" placeholder="e.g. you@gmail.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="e.g. +1 234 567 890">
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section class="form-section">
+                    <h2>2. Features</h2>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="features" value="menus">
+                            <span class="custom-checkbox"></span>
+                            Menus
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="features" value="maps">
+                            <span class="custom-checkbox"></span>
+                            Google Maps
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="features" value="reservations">
+                            <span class="custom-checkbox"></span>
+                            Reservations
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="features" value="contact">
+                            <span class="custom-checkbox"></span>
+                            Contact Form
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="features" value="qa">
+                            <span class="custom-checkbox"></span>
+                            Q&A
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="features" value="payment">
+                            <span class="custom-checkbox"></span>
+                            Payment
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Aesthetics Section -->
+                <section class="form-section">
+                    <h2>3. Aesthetics</h2>
+                    
+                    <div class="input-group" id="photoManagerSection">
+                        <label>Photos & Media</label>
+                        <p class="helper-text warning-box">⚠️ Warning: Ensure your photos are high quality. Blurry or low-resolution images will negatively impact your website's professional appearance.</p>
+                        <div id="photoListContainer">
+                            <!-- Photo items injected here -->
+                        </div>
+                        <button type="button" id="btnAddPhoto" class="btn-secondary">+ Add Photo</button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Template Structure</label>
+                        <div class="radio-grid">
+                            <label class="radio-label">
+                                <input type="radio" name="template" value="template-1" checked>
+                                <span class="custom-radio">1 (Corporate)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="template" value="template-2">
+                                <span class="custom-radio">2 (Portfolio)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="template" value="template-3">
+                                <span class="custom-radio">3 (Startup)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="template" value="template-4">
+                                <span class="custom-radio">4 (Minimal)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Color Palette</label>
+                        <div class="radio-grid color-palettes">
+                            <label class="radio-label">
+                                <input type="radio" name="colorPalette" value="palette-3" checked>
+                                <span class="custom-radio palette-3">Clean Light</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="colorPalette" value="palette-1">
+                                <span class="custom-radio palette-1">Modern Dark</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="colorPalette" value="palette-2">
+                                <span class="custom-radio palette-2">Vibrant Spring</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="colorPalette" value="palette-4">
+                                <span class="custom-radio palette-4">Royal Lavender</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="colorPalette" value="palette-5">
+                                <span class="custom-radio palette-5">Emerald Forest</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="colorPalette" value="palette-6">
+                                <span class="custom-radio palette-6">Amber Sunset</span>
+                            </label>
+                            <label class="radio-label" style="grid-column: span 2;">
+                                <input type="radio" name="colorPalette" value="palette-custom">
+                                <span class="custom-radio palette-custom">Custom Palette</span>
+                            </label>
+                        </div>
+
+                        <div class="custom-colors-container" id="customColorsContainer">
+                            <p class="helper-text">Compose your own 4 colors palette.</p>
+                            <div class="color-picker-grid">
+                                <div class="color-picker-group">
+                                    <label>Background</label>
+                                    <input type="color" id="customColorBg" value="#ffffff">
+                                </div>
+                                <div class="color-picker-group">
+                                    <label>Text</label>
+                                    <input type="color" id="customColorText" value="#1a1a1a">
+                                </div>
+                                <div class="color-picker-group">
+                                    <label>Accent Primary</label>
+                                    <input type="color" id="customColorAccent" value="#3b82f6">
+                                </div>
+                                <div class="color-picker-group">
+                                    <label>Accent Secondary</label>
+                                    <input type="color" id="customColorSecondary" value="#f1f5f9">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Typography</label>
+                        <div class="radio-grid typography-options">
+                            <label class="radio-label">
+                                <input type="radio" name="fontFamily" value="font-inter" checked>
+                                <span class="custom-radio font-inter">Inter</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="fontFamily" value="font-playfair">
+                                <span class="custom-radio font-playfair">Playfair</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="fontFamily" value="font-outfit">
+                                <span class="custom-radio font-outfit">Outfit</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group point-system-container">
+                        <label>Design Points (Max: 15 total)</label>
+                        <p class="helper-text">Allocate up to 15 points across these three axes. Range: 1 to 10 each.</p>
+                        
+                        <div class="point-axis">
+                            <label for="axisSimplicity">Simplicity</label>
+                            <div class="slider-container">
+                                <input type="range" id="axisSimplicity" name="axisSimplicity" min="1" max="10" value="5">
+                                <span class="value-display" id="valSimplicity">5</span>
+                            </div>
+                        </div>
+
+                        <div class="point-axis">
+                            <label for="axisOriginality">Originality</label>
+                            <div class="slider-container">
+                                <input type="range" id="axisOriginality" name="axisOriginality" min="1" max="10" value="5">
+                                <span class="value-display" id="valOriginality">5</span>
+                            </div>
+                        </div>
+
+                        <div class="point-axis">
+                            <label for="axisElegance">Elegance</label>
+                            <div class="slider-container">
+                                <input type="range" id="axisElegance" name="axisElegance" min="1" max="10" value="5">
+                                <span class="value-display" id="valElegance">5</span>
+                            </div>
+                        </div>
+
+                        <div class="points-summary">
+                            Points Remaining: <span id="pointsRemaining">0</span>/15
+                        </div>
+                    </div>
+                </section>
+            </form>
+        </aside>
+
+        <!-- Preview Area -->
+        <main class="preview-panel">
+            <div class="preview-header">
+                <h2>Live Preview</h2>
+                <div class="browser-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <div class="url-bar" id="previewUrlBar">mybusiness.com</div>
+                </div>
+            </div>
+            
+            <div class="preview-frame" id="previewFrame">
+                <!-- Preview Content Injected Here by JS -->
+                <nav class="preview-nav" id="previewNav">
+                    <div class="logo" id="previewLogo">Business Logo</div>
+                    <div class="links" id="previewLinks">
+                        <a href="#">Home</a>
+                        <a href="#">About</a>
+                        <a href="#" id="featGalleryLink">Gallery</a>
+                        <a href="#" class="feature-link" id="featMenuLink" style="display: none;">Menu</a>
+                        <a href="#" class="feature-link" id="featResvLink" style="display: none;">Reservations</a>
+                    </div>
+                </nav>
+                
+                <div id="previewBody">
+                    <!-- PAGE: HOME -->
+                    <div id="pageHome" class="mock-page">
+                        <section class="preview-hero" id="previewHero">
+                            <div class="hero-content">
+                                <h1 id="previewHeroTitle">Welcome to Our Website</h1>
+                                <p id="previewHeroSubtitle">We offer the best services for your needs.</p>
+                                <button class="preview-cta">Get Started</button>
+                            </div>
+                        </section>
+
+                        <section class="preview-features-area" id="previewFeaturesArea">
+                            <!-- Feature blocks dynamically added -->
+                            <div class="feature-block map-block" id="featMapBlock" style="display: none; cursor: pointer;">
+                                <h3>Find Us</h3>
+                                <div class="placeholder-box">Google Maps Integration</div>
+                            </div>
+                            
+                            <div class="feature-block contact-block" id="featContactBlock" style="display: none; cursor: pointer;">
+                                <h3>Contact Us</h3>
+                                <div class="placeholder-box">Contact Form Integration</div>
+                            </div>
+
+                            <div class="feature-block qa-block" id="featQaBlock" style="display: none; cursor: pointer;">
+                                <h3>F.A.Q.</h3>
+                                <div class="placeholder-box">Q&A Integration</div>
+                            </div>
+                            
+                            <div class="feature-block payment-block" id="featPaymentBlock" style="display: none; cursor: pointer;">
+                                <h3>Pricing</h3>
+                                <div class="placeholder-box">Payment Gateway Integration</div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- PAGE: ABOUT -->
+                    <div id="pageAbout" class="mock-page" style="display: none; padding: 40px;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 20px;">About Us</h1>
+                        <h3 id="aboutBizType" style="color: var(--prev-accent); margin-bottom: 20px;">Category</h3>
+                        <p id="aboutBizDesc" style="font-size: 1.1rem; line-height: 1.6; opacity: 0.8; max-width: 600px;"></p>
+                    </div>
+
+                    <!-- PAGE: GALLERY -->
+                    <div id="pageGallery" class="mock-page" style="display: none; padding: 40px;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center;">Our Gallery</h1>
+                        <div id="galleryGrid" class="gallery-grid">
+                            <p style="opacity:0.5; text-align:center; width:100%; grid-column: 1 / -1;">No photos added yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- PAGE: MENU -->
+                    <div id="pageMenu" class="mock-page" style="display: none; padding: 40px;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center;">Our Menu</h1>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="feature-block"><h3>Item 1</h3><p>$10.00</p></div>
+                            <div class="feature-block"><h3>Item 2</h3><p>$12.50</p></div>
+                            <div class="feature-block"><h3>Item 3</h3><p>$8.00</p></div>
+                            <div class="feature-block"><h3>Item 4</h3><p>$15.00</p></div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE: RESERVATIONS -->
+                    <div id="pageReservations" class="mock-page" style="display: none; padding: 40px; text-align: center;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 30px;">Book a Table / Appointment</h1>
+                        <div class="placeholder-box" style="height: 300px; max-width: 500px; margin: 0 auto;">Reservation Widget Mockup</div>
+                    </div>
+
+                    <!-- PAGE: CONTACT -->
+                    <div id="pageContact" class="mock-page" style="display: none; padding: 40px; text-align: center;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 30px;">Contact Us</h1>
+                        <div class="placeholder-box" style="height: 300px; max-width: 500px; margin: 0 auto;">Contact Form Mockup</div>
+                    </div>
+
+                    <!-- PAGE: MAPS -->
+                    <div id="pageMaps" class="mock-page" style="display: none; padding: 40px; text-align: center;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 30px;">Our Location</h1>
+                        <div class="placeholder-box" style="height: 400px; margin: 0 auto;">Interactive Map Mockup</div>
+                    </div>
+
+                    <!-- PAGE: QA -->
+                    <div id="pageQa" class="mock-page" style="display: none; padding: 40px;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center;">Frequently Asked Questions</h1>
+                        <div style="max-width: 600px; margin: 0 auto;">
+                            <div style="margin-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 10px;">
+                                <h3 style="margin-bottom: 10px;">Question 1?</h3>
+                                <p style="opacity: 0.7;">Answer to question 1 goes here...</p>
+                            </div>
+                            <div style="margin-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 10px;">
+                                <h3 style="margin-bottom: 10px;">Question 2?</h3>
+                                <p style="opacity: 0.7;">Answer to question 2 goes here...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE: PAYMENT -->
+                    <div id="pagePayment" class="mock-page" style="display: none; padding: 40px; text-align: center;">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 30px;">Checkout</h1>
+                        <div class="placeholder-box" style="height: 300px; max-width: 500px; margin: 0 auto;">Payment Gateway Mockup</div>
+                    </div>
+                </div>
+
+                <footer class="preview-footer" id="previewFooter">
+                    <p>&copy; 2026 <span id="previewFooterName">Business Name</span>. All Rights Reserved.</p>
+                    <p id="previewFooterContact">Contact: none</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <template id="photoItemTemplate">
+        <div class="photo-item-card">
+            <button type="button" class="btn-remove" title="Remove Photo">&times;</button>
+            <div class="input-group">
+                <label>Image Source</label>
+                <div class="source-toggle">
+                    <label><input type="radio" name="sourceType" value="file" checked> Local File</label>
+                    <label><input type="radio" name="sourceType" value="url"> Image URL</label>
+                </div>
+                <input type="file" class="photo-file" accept="image/*">
+                <input type="url" class="photo-url" placeholder="https://example.com/image.jpg" style="display:none;">
+            </div>
+            <div class="input-group" style="margin-bottom: 0;">
+                <label>Description</label>
+                <textarea class="photo-desc" rows="2" placeholder="Briefly describe this photo..."></textarea>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
