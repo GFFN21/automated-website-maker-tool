@@ -90,19 +90,60 @@ header p {
     color: var(--text-secondary);
 }
 
-.form-section {
-    padding: 30px;
+/* Collapsible sections using native details/summary */
+details.form-section {
     border-bottom: 1px solid var(--border);
 }
 
+details.form-section > summary {
+    padding: 20px 30px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color var(--transition);
+    user-select: none;
+}
+
+details.form-section > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.form-section > summary::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--text-secondary);
+    border-bottom: 2px solid var(--text-secondary);
+    transform: rotate(-45deg);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+
+details.form-section[open] > summary::after {
+    transform: rotate(45deg);
+}
+
+details.form-section > summary:hover {
+    background-color: var(--bg-primary);
+}
+
+details.form-section > summary h2 {
+    margin: 0;
+}
+
+details.form-section .section-content {
+    padding: 0 30px 30px 30px;
+}
+
 .form-section h2 {
-    font-size: 1.125rem;
-    margin-bottom: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
     color: var(--accent);
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-size: 0.75rem;
-    font-weight: 700;
 }
 
 .input-group {
