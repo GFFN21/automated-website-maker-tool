@@ -6,4 +6,4 @@ The next steps will be to expand various mechanisms such as more templates, more
 
 For now, let's just make it work.
 
-(the website)[https://gffn21.github.io/automated-website-maker-tool/]
+[the website](https://gffn21.github.io/automated-website-maker-tool/)
